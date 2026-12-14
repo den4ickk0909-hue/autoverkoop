@@ -216,6 +216,12 @@ on conflict (id) do update
       file_size_limit = excluded.file_size_limit,
       allowed_mime_types = excluded.allowed_mime_types;
 
+-- Admins may list their photos (Storage needs this to replace or delete files).
+drop policy if exists "product_images_admin_select" on storage.objects;
+create policy "product_images_admin_select" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'product-images' and public.is_admin());
+
 drop policy if exists "product_images_admin_insert" on storage.objects;
 create policy "product_images_admin_insert" on storage.objects
   for insert to authenticated
