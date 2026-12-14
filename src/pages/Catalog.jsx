@@ -16,7 +16,7 @@ export function CatalogPage({ slug }) {
   const route = useRoute()
   const query = route.query
   const { visibleProducts, catBySlug, catById, categories, kindOf } = useApp()
-  const { t, tr, lang, money, num } = useI18n()
+  const { t, tr, lang, money, km } = useI18n()
   const [sheet, setSheet] = useState(false)
   const category = slug ? catBySlug[slug] : null
 
@@ -49,7 +49,7 @@ export function CatalogPage({ slug }) {
   if (query.make) chips.push({ k: 'make', label: query.make })
   if (query.ymin) chips.push({ k: 'ymin', label: `${t('f.year')} ≥ ${query.ymin}` })
   if (query.ymax) chips.push({ k: 'ymax', label: `${t('f.year')} ≤ ${query.ymax}` })
-  if (query.km) chips.push({ k: 'km', label: `≤ ${num(query.km)} km` })
+  if (query.km) chips.push({ k: 'km', label: `≤ ${km(query.km)}` })
   ;(query.fuel || '').split(',').filter(Boolean).forEach((f) => chips.push({ k: 'fuel', v: f, label: optionLabel('fuel', f, lang) }))
   if (query.gear) chips.push({ k: 'gear', label: optionLabel('transmission', query.gear, lang) })
   ;(query.cond || '').split(',').filter(Boolean).forEach((c) => chips.push({ k: 'cond', v: c, label: optionLabel('condition', c, lang) }))

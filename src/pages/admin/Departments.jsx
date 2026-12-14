@@ -7,7 +7,7 @@ import { KINDS, KIND_LABEL, DEPT_ICONS } from '../../lib/specs.js'
 import { Icon } from '../../components/Icon.jsx'
 import { Modal } from '../../components/Modal.jsx'
 
-const EMPTY = { id: null, name: { nl: '', en: '' }, slug: '', kind: 'part', icon: 'box' }
+const EMPTY = { id: null, name: { nl: '', uk: '' }, slug: '', kind: 'part', icon: 'box' }
 
 export function DepartmentsAdmin() {
   const { api, categories, products, reload, toast, toastError, askConfirm } = useApp()
@@ -52,7 +52,7 @@ export function DepartmentsAdmin() {
           <h1 className="h2">{t('adm.depts')}</h1>
           <p className="muted small">{t('dept.hint')}</p>
         </div>
-        <button type="button" className="btn btn--primary btn--sm" onClick={() => setEditing({ ...EMPTY, name: { nl: '', en: '' } })}>
+        <button type="button" className="btn btn--primary btn--sm" onClick={() => setEditing({ ...EMPTY, name: { nl: '', uk: '' } })}>
           <Icon name="plus" size={16} /> {t('dept.add')}
         </button>
       </div>
@@ -64,7 +64,7 @@ export function DepartmentsAdmin() {
             <span className="deptrow__main">
               <strong>{tr(c.name)}</strong>
               <span className="small muted">
-                NL: {c.name?.nl || '—'} · EN: {c.name?.en || '—'} · /{c.slug}
+                NL: {c.name?.nl || '—'} · UA: {c.name?.uk || '—'} · /{c.slug}
               </span>
               <span className="small">{tr(KIND_LABEL[c.kind])}</span>
             </span>
@@ -74,7 +74,7 @@ export function DepartmentsAdmin() {
               <button type="button" className="iconbtn iconbtn--ghost" onClick={() => move(i, 1)} disabled={i === categories.length - 1} aria-label={t('dept.down')}><Icon name="chevronDown" size={18} /></button>
               <a className="iconbtn iconbtn--ghost" href={`#/catalog/${encodeURIComponent(c.slug)}`} aria-label={t('dept.view')}><Icon name="eye" size={18} /></a>
               <a className="iconbtn iconbtn--ghost" href={`#/admin/products/new?cat=${c.id}`} aria-label={t('adm.newProduct')}><Icon name="plus" size={18} /></a>
-              <button type="button" className="iconbtn iconbtn--ghost" onClick={() => setEditing({ ...c, name: { nl: c.name?.nl || '', en: c.name?.en || '' } })} aria-label={t('c.edit')}><Icon name="edit" size={18} /></button>
+              <button type="button" className="iconbtn iconbtn--ghost" onClick={() => setEditing({ ...c, name: { nl: c.name?.nl || '', uk: c.name?.uk || '' } })} aria-label={t('c.edit')}><Icon name="edit" size={18} /></button>
               <button type="button" className="iconbtn iconbtn--ghost iconbtn--danger" onClick={() => remove(c)} aria-label={t('c.delete')}><Icon name="trash" size={18} /></button>
             </span>
           </li>
@@ -130,7 +130,7 @@ function DepartmentForm({ value, onClose, onSave }) {
     if (!form.name.nl.trim()) return setError(t('dept.needName'))
     const slug = slugify(form.slug || form.name.nl) || 'afdeling'
     setBusy(true)
-    await onSave({ ...form, slug, name: { nl: form.name.nl.trim(), en: form.name.en.trim() } })
+    await onSave({ ...form, slug, name: { nl: form.name.nl.trim(), uk: (form.name.uk || '').trim() } })
     setBusy(false)
   }
 
@@ -144,8 +144,8 @@ function DepartmentForm({ value, onClose, onSave }) {
               <input value={form.name.nl} onChange={(e) => setName('nl', e.target.value)} data-autofocus />
             </label>
             <label className="field">
-              <span>{t('dept.nameEn')} <small className="muted">({t('c.optional')})</small></span>
-              <input value={form.name.en} onChange={(e) => setName('en', e.target.value)} />
+              <span>{t('dept.name2')} <small className="muted">({t('c.optional')})</small></span>
+              <input value={form.name.uk || ''} onChange={(e) => setName('uk', e.target.value)} />
             </label>
             <label className="field field--full">
               <span>{t('dept.slug')}</span>

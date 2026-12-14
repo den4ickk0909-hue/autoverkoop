@@ -37,7 +37,7 @@ export function ProductsAdmin() {
       const copy = await api.saveProduct({
         ...p,
         id: undefined,
-        title: { nl: `${p.title?.nl || ''} (${t('prod.copy')})`, en: p.title?.en ? `${p.title.en} (${t('prod.copy')})` : '' },
+        title: { nl: `${p.title?.nl || ''} (${t('prod.copy')})`, uk: p.title?.uk ? `${p.title.uk} (${t('prod.copy')})` : '' },
         published: false,
         featured: false,
       })
@@ -120,14 +120,14 @@ export function ProductsAdmin() {
 // ── Editor ──────────────────────────────────────────────────────────────
 
 function emptyProduct(categoryId) {
-  return { id: null, categoryId: categoryId || '', title: { nl: '', en: '' }, description: { nl: '', en: '' }, price: '', oldPrice: '', images: [], specs: {}, featured: false, published: true }
+  return { id: null, categoryId: categoryId || '', title: { nl: '', uk: '' }, description: { nl: '', uk: '' }, price: '', oldPrice: '', images: [], specs: {}, featured: false, published: true }
 }
 
 function toForm(p) {
   return {
     ...p,
-    title: { nl: p.title?.nl || '', en: p.title?.en || '' },
-    description: { nl: p.description?.nl || '', en: p.description?.en || '' },
+    title: { nl: p.title?.nl || '', uk: p.title?.uk || '' },
+    description: { nl: p.description?.nl || '', uk: p.description?.uk || '' },
     price: p.price ?? '',
     oldPrice: p.oldPrice ?? '',
     images: [...(p.images || [])],
@@ -145,8 +145,8 @@ function cleanSpecs(specs, fields) {
     if (f.type === 'tags') {
       if (f.localized) {
         const nl = tagList(v, 'nl')
-        const en = v && !Array.isArray(v) ? v.en || [] : []
-        v = nl.length || en.length ? { nl, en } : undefined
+        const uk = v && !Array.isArray(v) ? v.uk || [] : []
+        v = nl.length || uk.length ? { nl, uk } : undefined
       } else {
         v = tagList(v, 'nl')
         if (!v.length) v = undefined
@@ -251,8 +251,8 @@ export function ProductEditor({ id }) {
       const saved = await api.saveProduct({
         id: form.id || undefined,
         categoryId: form.categoryId,
-        title: { nl: form.title.nl.trim(), en: form.title.en.trim() },
-        description: { nl: form.description.nl.trim(), en: form.description.en.trim() },
+        title: { nl: form.title.nl.trim(), uk: (form.title.uk || '').trim() },
+        description: { nl: form.description.nl.trim(), uk: (form.description.uk || '').trim() },
         price,
         oldPrice: oldPrice !== null && !Number.isNaN(oldPrice) && oldPrice > 0 ? oldPrice : null,
         images: form.images,
@@ -311,8 +311,8 @@ export function ProductEditor({ id }) {
                 <input value={form.title.nl} onChange={(e) => setLang('title', 'nl', e.target.value)} />
               </label>
               <label className="field field--full">
-                <span>{t('prod.titleEn')} <small className="muted">— {t('prod.enOptional')}</small></span>
-                <input value={form.title.en} onChange={(e) => setLang('title', 'en', e.target.value)} />
+                <span>{t('prod.title2')} <small className="muted">— {t('prod.opt2')}</small></span>
+                <input value={form.title.uk || ''} onChange={(e) => setLang('title', 'uk', e.target.value)} />
               </label>
               <label className="field">
                 <span>{t('prod.price')} *</span>
@@ -448,8 +448,8 @@ export function ProductEditor({ id }) {
                 <textarea rows={7} value={form.description.nl} onChange={(e) => setLang('description', 'nl', e.target.value)} />
               </label>
               <label className="field field--full">
-                <span>{t('prod.descEn')} <small className="muted">— {t('prod.enOptional')}</small></span>
-                <textarea rows={7} value={form.description.en} onChange={(e) => setLang('description', 'en', e.target.value)} />
+                <span>{t('prod.desc2')} <small className="muted">— {t('prod.opt2')}</small></span>
+                <textarea rows={7} value={form.description.uk || ''} onChange={(e) => setLang('description', 'uk', e.target.value)} />
               </label>
             </div>
           </section>
@@ -485,11 +485,11 @@ function SpecInput({ field, value, onChange }) {
   }
   if (field.type === 'tags') {
     if (field.localized) {
-      const v = value && !Array.isArray(value) ? value : { nl: tagList(value, 'nl'), en: [] }
+      const v = value && !Array.isArray(value) ? value : { nl: tagList(value, 'nl'), uk: [] }
       return (
         <>
           <TagsField label={`${label} (NL)`} hint={tr(field.hint)} value={v.nl || []} onChange={(nl) => onChange({ ...v, nl })} />
-          <TagsField label={`${label} (EN)`} hint={tr(field.hint)} value={v.en || []} onChange={(en) => onChange({ ...v, en })} />
+          <TagsField label={`${label} (UA)`} hint={tr(field.hint)} value={v.uk || []} onChange={(uk) => onChange({ ...v, uk })} />
         </>
       )
     }

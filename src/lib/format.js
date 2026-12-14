@@ -1,4 +1,4 @@
-const locales = { nl: 'nl-NL', en: 'en-IE' }
+const locales = { nl: 'nl-NL', uk: 'uk-UA', en: 'en-IE' }
 const cache = new Map()
 
 function nf(lang, opts) {
@@ -14,6 +14,7 @@ export function money(value, lang = 'nl') {
   return nf(lang, {
     style: 'currency',
     currency: 'EUR',
+    currencyDisplay: 'narrowSymbol', // € everywhere (the Ukrainian locale would print "EUR")
     minimumFractionDigits: cents ? 2 : 0,
     maximumFractionDigits: cents ? 2 : 0,
   }).format(n)
@@ -26,7 +27,7 @@ export function num(value, lang = 'nl') {
 }
 
 export function km(value, lang = 'nl') {
-  return `${num(value, lang)} km`
+  return `${num(value, lang)} ${lang === 'uk' ? 'км' : 'km'}`
 }
 
 export function dateTime(iso, lang = 'nl') {

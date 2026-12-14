@@ -43,7 +43,7 @@ export function FinanceCalculator({ product, title }) {
   const down = Math.round((price * downPct) / 100 / 50) * 50
   const balloon = mode === 'lease' ? Math.round((price * balloonPct) / 100 / 50) * 50 : 0
   const r = useMemo(() => monthlyPayment({ price, down, months: term, apr, balloon }), [price, down, term, apr, balloon])
-  const pctText = (v) => `${v.toFixed(1).replace('.', lang === 'nl' ? ',' : '.')}%`
+  const pctText = (v) => `${v.toFixed(1).replace('.', ',')}%`
   const monthly = Math.round(r.monthly)
 
   return (

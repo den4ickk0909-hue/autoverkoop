@@ -10,12 +10,12 @@ export const norm = (s) =>
 function haystack(p, cat) {
   const s = p.specs || {}
   return {
-    title: norm([p.title?.nl, p.title?.en, s.make, s.model].join(' ')),
+    title: norm([p.title?.nl, p.title?.uk, p.title?.en, s.make, s.model].join(' ')),
     rest: norm([
-      s.sku, s.brand, s.color, (cat?.name?.nl || ''), (cat?.name?.en || ''),
+      s.sku, s.brand, s.color, (cat?.name?.nl || ''), (cat?.name?.uk || ''), (cat?.name?.en || ''),
       tagList(s.compatibility, 'nl').join(' '),
-      tagList(s.includes, 'nl').join(' '), tagList(s.includes, 'en').join(' '),
-      p.description?.nl, p.description?.en,
+      tagList(s.includes, 'nl').join(' '), tagList(s.includes, 'uk').join(' '),
+      p.description?.nl, p.description?.uk, p.description?.en,
     ].join(' ')),
   }
 }

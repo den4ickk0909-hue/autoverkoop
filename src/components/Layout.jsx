@@ -1,7 +1,7 @@
 // Header, mobile tab bar and footer.
 import { useEffect, useState } from 'react'
 import { useApp } from '../state/AppContext.jsx'
-import { useI18n, LANGS } from '../lib/i18n.jsx'
+import { useI18n, LANGS, LANG_LABEL } from '../lib/i18n.jsx'
 import { useRoute } from '../lib/router.js'
 import { config } from '../lib/config.js'
 import { Icon } from './Icon.jsx'
@@ -15,7 +15,7 @@ export function LangSwitch({ className = '' }) {
     <div className={`lang ${className}`.trim()} role="group" aria-label={t('nav.language')}>
       {LANGS.map((l) => (
         <button key={l} type="button" className={l === lang ? 'on' : ''} aria-pressed={l === lang} onClick={() => setLang(l)}>
-          {l.toUpperCase()}
+          {LANG_LABEL[l] || l.toUpperCase()}
         </button>
       ))}
     </div>

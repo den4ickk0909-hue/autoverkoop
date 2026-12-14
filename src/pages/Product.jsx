@@ -18,11 +18,11 @@ function KeyFacts({ product, lang, t }) {
   const s = product.specs || {}
   const facts = [
     s.year && { icon: 'calendar', label: t('f.year'), value: s.year },
-    (s.mileage || s.mileage === 0) && { icon: 'gauge', label: lang === 'nl' ? 'Kilometerstand' : 'Mileage', value: formatSpec({ type: 'number', key: 'mileage' }, s.mileage, lang) },
+    (s.mileage || s.mileage === 0) && { icon: 'gauge', label: lang === 'nl' ? 'Kilometerstand' : 'Пробіг', value: formatSpec({ type: 'number', key: 'mileage' }, s.mileage, lang) },
     s.fuel && { icon: 'fuel', label: t('f.fuel'), value: optionLabel('fuel', s.fuel, lang) },
     s.transmission && { icon: 'gearbox', label: t('f.gear'), value: optionLabel('transmission', s.transmission, lang) },
-    s.power && { icon: 'bolt', label: lang === 'nl' ? 'Vermogen' : 'Power', value: `${s.power} ${lang === 'nl' ? 'pk' : 'hp'}` },
-    s.body && { icon: 'car', label: lang === 'nl' ? 'Carrosserie' : 'Body', value: optionLabel('body', s.body, lang) },
+    s.power && { icon: 'bolt', label: lang === 'nl' ? 'Vermogen' : 'Потужність', value: `${s.power} ${lang === 'nl' ? 'pk' : 'к.с.'}` },
+    s.body && { icon: 'car', label: lang === 'nl' ? 'Carrosserie' : 'Кузов', value: optionLabel('body', s.body, lang) },
   ].filter(Boolean)
   if (!facts.length) return null
   return (
@@ -146,7 +146,7 @@ export function ProductPage({ id }) {
                     <Icon name={stock > 0 ? 'check' : 'clock'} size={14} /> {stock > 0 ? t('p.stock', { n: stock }) : t('p.noStock')}
                   </span>
                 )}
-                {kind === 'service' && s.duration && <span className="chip"><Icon name="clock" size={14} /> {s.duration} min</span>}
+                {kind === 'service' && s.duration && <span className="chip"><Icon name="clock" size={14} /> {s.duration} {lang === 'nl' ? 'min' : 'хв'}</span>}
                 {kind === 'part' && s.condition && <span className="chip"><Icon name="tag" size={14} /> {optionLabel('condition', s.condition, lang)}</span>}
                 {kind === 'part' && s.sku && <span className="chip"><Icon name="hash" size={14} /> {s.sku}</span>}
               </div>

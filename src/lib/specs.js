@@ -5,76 +5,76 @@ import { num, km, monthYear } from './format.js'
 export const KINDS = ['car', 'part', 'service', 'other']
 
 export const KIND_LABEL = {
-  car: { nl: 'Auto’s (merk, bouwjaar, km, brandstof…)', en: 'Cars (make, year, mileage, fuel…)' },
-  part: { nl: 'Onderdelen (artikelnr., staat, past op…)', en: 'Parts (part no., condition, fits…)' },
-  service: { nl: 'Diensten (duur, inbegrepen…)', en: 'Services (duration, included…)' },
-  other: { nl: 'Overig (alleen prijs en omschrijving)', en: 'Other (price and description only)' },
+  car: { nl: 'Auto’s (merk, bouwjaar, km, brandstof…)', uk: 'Авто (марка, рік, пробіг, пальне…)' },
+  part: { nl: 'Onderdelen (artikelnr., staat, past op…)', uk: 'Запчастини (артикул, стан, сумісність…)' },
+  service: { nl: 'Diensten (duur, inbegrepen…)', uk: 'Послуги (тривалість, що входить…)' },
+  other: { nl: 'Overig (alleen prijs en omschrijving)', uk: 'Інше (лише ціна й опис)' },
 }
 
 export const DEPT_ICONS = ['car', 'gear', 'wheel', 'wrench', 'battery', 'box', 'shield', 'spark']
 
 export const OPTIONS = {
   fuel: [
-    { v: 'petrol', nl: 'Benzine', en: 'Petrol' },
-    { v: 'diesel', nl: 'Diesel', en: 'Diesel' },
-    { v: 'hybrid', nl: 'Hybride', en: 'Hybrid' },
-    { v: 'phev', nl: 'Plug-in hybride', en: 'Plug-in hybrid' },
-    { v: 'electric', nl: 'Elektrisch', en: 'Electric' },
-    { v: 'lpg', nl: 'LPG', en: 'LPG' },
+    { v: 'petrol', nl: 'Benzine', uk: 'Бензин' },
+    { v: 'diesel', nl: 'Diesel', uk: 'Дизель' },
+    { v: 'hybrid', nl: 'Hybride', uk: 'Гібрид' },
+    { v: 'phev', nl: 'Plug-in hybride', uk: 'Плагін-гібрид' },
+    { v: 'electric', nl: 'Elektrisch', uk: 'Електро' },
+    { v: 'lpg', nl: 'LPG', uk: 'Газ (LPG)' },
   ],
   transmission: [
-    { v: 'automatic', nl: 'Automaat', en: 'Automatic' },
-    { v: 'manual', nl: 'Handgeschakeld', en: 'Manual' },
+    { v: 'automatic', nl: 'Automaat', uk: 'Автомат' },
+    { v: 'manual', nl: 'Handgeschakeld', uk: 'Механіка' },
   ],
   body: [
-    { v: 'hatchback', nl: 'Hatchback', en: 'Hatchback' },
-    { v: 'sedan', nl: 'Sedan', en: 'Saloon' },
-    { v: 'estate', nl: 'Stationwagen', en: 'Estate' },
-    { v: 'suv', nl: 'SUV', en: 'SUV' },
-    { v: 'coupe', nl: 'Coupé', en: 'Coupé' },
-    { v: 'convertible', nl: 'Cabriolet', en: 'Convertible' },
-    { v: 'mpv', nl: 'MPV', en: 'MPV' },
-    { v: 'van', nl: 'Bedrijfswagen', en: 'Van' },
+    { v: 'hatchback', nl: 'Hatchback', uk: 'Хетчбек' },
+    { v: 'sedan', nl: 'Sedan', uk: 'Седан' },
+    { v: 'estate', nl: 'Stationwagen', uk: 'Універсал' },
+    { v: 'suv', nl: 'SUV', uk: 'Кросовер / SUV' },
+    { v: 'coupe', nl: 'Coupé', uk: 'Купе' },
+    { v: 'convertible', nl: 'Cabriolet', uk: 'Кабріолет' },
+    { v: 'mpv', nl: 'MPV', uk: 'Мінівен' },
+    { v: 'van', nl: 'Bedrijfswagen', uk: 'Фургон' },
   ],
   condition: [
-    { v: 'new', nl: 'Nieuw', en: 'New' },
-    { v: 'used', nl: 'Gebruikt', en: 'Used' },
-    { v: 'refurbished', nl: 'Gereviseerd', en: 'Refurbished' },
+    { v: 'new', nl: 'Nieuw', uk: 'Новий' },
+    { v: 'used', nl: 'Gebruikt', uk: 'Вживаний' },
+    { v: 'refurbished', nl: 'Gereviseerd', uk: 'Відновлений' },
   ],
 }
 
 export const SPECS = {
   car: [
-    { key: 'make', type: 'text', label: { nl: 'Merk', en: 'Make' } },
-    { key: 'model', type: 'text', label: { nl: 'Model', en: 'Model' } },
-    { key: 'year', type: 'number', label: { nl: 'Bouwjaar', en: 'Year' }, min: 1950, max: 2035 },
-    { key: 'mileage', type: 'number', label: { nl: 'Kilometerstand', en: 'Mileage' }, unit: 'km', min: 0 },
-    { key: 'fuel', type: 'select', options: 'fuel', label: { nl: 'Brandstof', en: 'Fuel' } },
-    { key: 'transmission', type: 'select', options: 'transmission', label: { nl: 'Transmissie', en: 'Gearbox' } },
-    { key: 'power', type: 'number', label: { nl: 'Vermogen', en: 'Power' }, unit: { nl: 'pk', en: 'hp' }, min: 0 },
-    { key: 'body', type: 'select', options: 'body', label: { nl: 'Carrosserie', en: 'Body type' } },
-    { key: 'color', type: 'text', label: { nl: 'Kleur', en: 'Colour' } },
-    { key: 'doors', type: 'number', label: { nl: 'Deuren', en: 'Doors' }, min: 1, max: 6 },
-    { key: 'apk', type: 'month', label: { nl: 'APK geldig tot', en: 'MOT (APK) valid until' } },
-    { key: 'nap', type: 'bool', label: { nl: 'NAP-logische kilometerstand', en: 'NAP-verified mileage' } },
+    { key: 'make', type: 'text', label: { nl: 'Merk', uk: 'Марка' } },
+    { key: 'model', type: 'text', label: { nl: 'Model', uk: 'Модель' } },
+    { key: 'year', type: 'number', label: { nl: 'Bouwjaar', uk: 'Рік випуску' }, min: 1950, max: 2035 },
+    { key: 'mileage', type: 'number', label: { nl: 'Kilometerstand', uk: 'Пробіг' }, unit: { nl: 'km', uk: 'км' }, min: 0 },
+    { key: 'fuel', type: 'select', options: 'fuel', label: { nl: 'Brandstof', uk: 'Пальне' } },
+    { key: 'transmission', type: 'select', options: 'transmission', label: { nl: 'Transmissie', uk: 'Коробка передач' } },
+    { key: 'power', type: 'number', label: { nl: 'Vermogen', uk: 'Потужність' }, unit: { nl: 'pk', uk: 'к.с.' }, min: 0 },
+    { key: 'body', type: 'select', options: 'body', label: { nl: 'Carrosserie', uk: 'Тип кузова' } },
+    { key: 'color', type: 'text', label: { nl: 'Kleur', uk: 'Колір' } },
+    { key: 'doors', type: 'number', label: { nl: 'Deuren', uk: 'Двері' }, min: 1, max: 6 },
+    { key: 'apk', type: 'month', label: { nl: 'APK geldig tot', uk: 'Техогляд APK до' } },
+    { key: 'nap', type: 'bool', label: { nl: 'NAP-logische kilometerstand', uk: 'Пробіг перевірено NAP' } },
   ],
   part: [
-    { key: 'sku', type: 'text', label: { nl: 'Artikelnummer', en: 'Part number' } },
-    { key: 'condition', type: 'select', options: 'condition', label: { nl: 'Staat', en: 'Condition' } },
-    { key: 'brand', type: 'text', label: { nl: 'Merk', en: 'Brand' } },
+    { key: 'sku', type: 'text', label: { nl: 'Artikelnummer', uk: 'Артикул' } },
+    { key: 'condition', type: 'select', options: 'condition', label: { nl: 'Staat', uk: 'Стан' } },
+    { key: 'brand', type: 'text', label: { nl: 'Merk', uk: 'Бренд' } },
     {
-      key: 'compatibility', type: 'tags', label: { nl: 'Past op', en: 'Fits' },
-      hint: { nl: 'Automerken of maten, gescheiden door komma’s', en: 'Car makes or sizes, separated by commas' },
+      key: 'compatibility', type: 'tags', label: { nl: 'Past op', uk: 'Підходить до' },
+      hint: { nl: 'Automerken of maten, gescheiden door komma’s', uk: 'Марки авто або розміри через кому' },
     },
-    { key: 'warranty', type: 'number', label: { nl: 'Garantie', en: 'Warranty' }, unit: { nl: 'mnd', en: 'months' }, min: 0 },
-    { key: 'stock', type: 'number', label: { nl: 'Op voorraad', en: 'In stock' }, min: 0 },
+    { key: 'warranty', type: 'number', label: { nl: 'Garantie', uk: 'Гарантія' }, unit: { nl: 'mnd', uk: 'міс.' }, min: 0 },
+    { key: 'stock', type: 'number', label: { nl: 'Op voorraad', uk: 'В наявності' }, min: 0 },
   ],
   service: [
-    { key: 'duration', type: 'number', label: { nl: 'Duur', en: 'Duration' }, unit: 'min', min: 0 },
-    { key: 'priceFrom', type: 'bool', label: { nl: 'Prijs is een vanafprijs', en: 'Price is a starting price' } },
+    { key: 'duration', type: 'number', label: { nl: 'Duur', uk: 'Тривалість' }, unit: { nl: 'min', uk: 'хв' }, min: 0 },
+    { key: 'priceFrom', type: 'bool', label: { nl: 'Prijs is een vanafprijs', uk: 'Ціна «від»' } },
     {
-      key: 'includes', type: 'tags', localized: true, label: { nl: 'Inbegrepen', en: 'Included' },
-      hint: { nl: 'Gescheiden door komma’s', en: 'Separated by commas' },
+      key: 'includes', type: 'tags', localized: true, label: { nl: 'Inbegrepen', uk: 'Що входить' },
+      hint: { nl: 'Gescheiden door komma’s', uk: 'Через кому' },
     },
   ],
   other: [],
@@ -106,7 +106,7 @@ export function formatSpec(field, value, lang) {
       if (field.key === 'year' || field.key === 'doors') return String(value)
       return `${num(value, lang)}${unitOf(field, lang) ? ' ' + unitOf(field, lang) : ''}`
     case 'bool':
-      return value ? (lang === 'nl' ? 'Ja' : 'Yes') : ''
+      return value ? (lang === 'nl' ? 'Ja' : 'Так') : ''
     case 'month':
       return monthYear(value, lang)
     case 'tags':
@@ -130,14 +130,14 @@ export function cardBadges(product, kind, lang) {
     if (s.brand) out.push({ icon: 'shield', text: s.brand })
     if (s.sku) out.push({ icon: 'hash', text: s.sku })
   } else if (kind === 'service') {
-    if (s.duration) out.push({ icon: 'clock', text: `${s.duration} min` })
+    if (s.duration) out.push({ icon: 'clock', text: `${s.duration} ${lang === 'nl' ? 'min' : 'хв'}` })
     const inc = tagList(s.includes, lang)
-    if (inc.length) out.push({ icon: 'check', text: `${inc.length} ${lang === 'nl' ? 'punten inbegrepen' : 'items included'}` })
+    if (inc.length) out.push({ icon: 'check', text: lang === 'nl' ? `${inc.length} punten inbegrepen` : `Включено: ${inc.length}` })
   }
   return out
 }
 
-// Tags may be a plain list or, for translated fields, { nl: [...], en: [...] }.
+// Tags may be a plain list or, for translated fields, { nl: [...], uk: [...] }.
 export function tagList(value, lang) {
   if (!value) return []
   if (Array.isArray(value)) return value

@@ -35,7 +35,7 @@ function toggleInList(csv, value) {
 }
 
 export function Filters({ query, setQuery, scope, kindOf }) {
-  const { t, lang, num } = useI18n()
+  const { t, lang, km } = useI18n()
 
   const kinds = useMemo(() => new Set(scope.map(kindOf)), [scope, kindOf])
   const cars = useMemo(() => scope.filter((p) => kindOf(p) === 'car'), [scope, kindOf])
@@ -108,7 +108,7 @@ export function Filters({ query, setQuery, scope, kindOf }) {
             <label className="fgroup__label" htmlFor="f-km">{t('f.km')}</label>
             <select id="f-km" value={query.km || ''} onChange={(e) => set({ km: e.target.value })}>
               <option value="">{t('f.any')}</option>
-              {KM_STEPS.map((k) => <option key={k} value={k}>{`≤ ${num(k)} km`}</option>)}
+              {KM_STEPS.map((k) => <option key={k} value={k}>{`≤ ${km(k)}`}</option>)}
             </select>
           </div>
           <div className="fgroup">
@@ -127,7 +127,7 @@ export function Filters({ query, setQuery, scope, kindOf }) {
           <div className="fgroup">
             <span className="fgroup__label">{t('f.gear')}</span>
             <div className="seg seg--block seg--sm">
-              {[{ v: '', nl: t('f.any'), en: t('f.any') }, ...OPTIONS.transmission].map((o) => (
+              {[{ v: '', nl: t('f.any'), uk: t('f.any') }, ...OPTIONS.transmission].map((o) => (
                 <button key={o.v || 'any'} type="button" className={(query.gear || '') === o.v ? 'on' : ''} aria-pressed={(query.gear || '') === o.v} onClick={() => set({ gear: o.v })}>
                   {o[lang]}
                 </button>
