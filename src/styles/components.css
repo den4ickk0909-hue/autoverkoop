@@ -203,7 +203,7 @@
   .card:hover .card__arrow { opacity: 1; }
   .card:hover .card__go { background: var(--blue); color: #fff; transform: translateX(2px); }
 }
-.card__media { position: relative; aspect-ratio: 4 / 3; background: var(--card-3); }
+.card__media { position: relative; aspect-ratio: 4 / 3; background: var(--card-3); overflow: hidden; min-height: 0; }
 .card__track {
   display: flex;
   width: 100%;
@@ -215,6 +215,9 @@
 }
 .card__track::-webkit-scrollbar { display: none; }
 .card__slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; overflow: hidden; }
+/* Photos fill the 4:3 frame whatever their own shape (portrait photos must not stretch the card). */
+.card__slide { position: relative; }
+.card__slide > .smartimg, .card__slide > .ph { position: absolute; inset: 0; }
 .card__arrow {
   position: absolute;
   top: 50%;
