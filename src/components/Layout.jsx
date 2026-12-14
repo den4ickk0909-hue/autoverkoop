@@ -112,7 +112,7 @@ export function MobileNav() {
     { to: '#/account', key: 'account', icon: 'user', label: session ? (session.profile?.name || t('nav.account')) : t('nav.account') },
   ]
   return (
-    <nav className="tabbar" aria-label="Menu">
+    <nav className="tabbar" aria-label={t('nav.menu')}>
       {items.map((it) => (
         <a key={it.key} href={it.to} className={first === it.key || (it.key === 'catalog' && first === 'item') ? 'on' : ''}>
           <span className="tabbar__icon">
