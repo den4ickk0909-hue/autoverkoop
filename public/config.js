@@ -14,8 +14,8 @@
   2) Контакты компании — показываются в подвале и в кнопках связи.
 */
 window.AUTOVERKOOP_CONFIG = {
-  supabaseUrl: '', // например / e.g. 'https://abcdefghijkl.supabase.co'
-  supabaseKey: '', // 'sb_publishable_...'
+  supabaseUrl: 'https://toyabridtjhyjvsqadrc.supabase.co', // например / e.g. 'https://abcdefghijkl.supabase.co'
+  supabaseKey: 'sb_publishable_FOPENjiDRQd53itV3zd8hA_Zf8AZRtT', // 'sb_publishable_...'
 
   company: {
     name: 'AutoVerkoop',
