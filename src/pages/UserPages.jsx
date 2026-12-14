@@ -10,11 +10,12 @@ import { SmartImage } from '../components/SmartImage.jsx'
 import { Icon } from '../components/Icon.jsx'
 
 function PageHead({ title, children }) {
+  const { t } = useI18n()
   return (
     <section className="pagehead">
       <div className="wrap">
         <nav className="crumbs" aria-label="breadcrumb">
-          <a href="#/">Home</a>
+          <a href="#/">{t('nav.home')}</a>
           <Icon name="chevronRight" size={14} />
           <span>{title}</span>
         </nav>
